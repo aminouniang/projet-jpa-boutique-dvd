@@ -78,4 +78,6 @@ API REST (consommée par le front Angular sur `http://localhost:4200`) :
 
 Variables d'environnement : `DB_URL`, `DB_USER`, `DB_PASSWORD`, `DDL_AUTO` (défaut `update`), `CORS_ORIGINS`.
 
-![Schéma](partie2/diagramme/schema_multi_boutiques.png)
+Schéma rétro-ingénié avec MySQL Workbench (Database → Reverse Engineer) :
+
+![Schéma Workbench](partie2/diagramme/workbench_multi_boutiques.png)
