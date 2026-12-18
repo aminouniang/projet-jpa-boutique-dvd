@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <persistence-unit name="dvdPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- schéma client -->
+        <class>sn.ept.dic2.testjpa.entity.Country</class>
+        <class>sn.ept.dic2.testjpa.entity.City</class>
+        <class>sn.ept.dic2.testjpa.entity.Address</class>
+        <class>sn.ept.dic2.testjpa.entity.Customer</class>
+        <!-- schéma boutique -->
+        <class>sn.ept.dic2.testjpa.entity.Store</class>
+        <class>sn.ept.dic2.testjpa.entity.Staff</class>
+        <class>sn.ept.dic2.testjpa.entity.Rental</class>
+        <class>sn.ept.dic2.testjpa.entity.Payment</class>
+        <!-- schéma stock -->
+        <class>sn.ept.dic2.testjpa.entity.Language</class>
+        <class>sn.ept.dic2.testjpa.entity.Category</class>
+        <class>sn.ept.dic2.testjpa.entity.Actor</class>
+        <class>sn.ept.dic2.testjpa.entity.Film</class>
+        <class>sn.ept.dic2.testjpa.entity.FilmText</class>
+        <class>sn.ept.dic2.testjpa.entity.Inventory</class>
+        <!-- convertisseurs ENUM / SET MySQL -->
+        <class>sn.ept.dic2.testjpa.converter.RatingConverter</class>
+        <class>sn.ept.dic2.testjpa.converter.SpecialFeaturesConverter</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Valeurs par défaut, surchargeables par les variables d'environnement DB_URL / DB_USER / DB_PASSWORD
+                 (voir JpaUtil). Aucune base n'est indiquée dans l'URL : chaque entité précise son schéma. -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/?serverTimezone=UTC&amp;yearIsDateType=false&amp;useUnicode=true&amp;characterEncoding=UTF-8"/>
+            <property name="jakarta.persistence.jdbc.user" value="root"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- La base restaurée fait foi : Hibernate ne doit JAMAIS modifier sa structure -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

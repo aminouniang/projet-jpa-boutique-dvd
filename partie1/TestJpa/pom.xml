@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>sn.ept.dic2</groupId>
+    <artifactId>TestJpa</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>TestJpa</name>
+    <description>Partie I - Entités JPA générées depuis la base restaurée (schémas client, boutique, stock)</description>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <hibernate.version>6.6.4.Final</hibernate.version>
+        <mysql.version>9.1.0</mysql.version>
+    </properties>
+
+    <dependencies>
+        <!-- Implémentation JPA (apporte jakarta.persistence-api 3.1) -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+        <!-- Pilote JDBC MySQL -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>${mysql.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- mvn compile exec:java  => lance ListActeur -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>sn.ept.dic2.testjpa.ListActeur</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
