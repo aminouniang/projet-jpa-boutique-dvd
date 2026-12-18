@@ -1,0 +1,36 @@
+# Paramètres surchargeables par variables d'environnement (aucun secret dans Git)
+spring:
+  application:
+    name: gestion-boutiques
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/retail?createDatabaseIfNotExist=true&serverTimezone=UTC}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+
+  # Exécuté AVANT Hibernate : crée les 4 schémas (geo, catalog, crm, retail) s'ils n'existent pas.
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/create-schemas.sql
+
+  jpa:
+    # Génération automatique des tables à partir des entités (question II-3).
+    # update : crée ce qui manque sans jamais supprimer de données.
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+logging:
+  level:
+    # Affiche les ordres DDL / SQL générés par Hibernate
+    org.hibernate.SQL: ${SQL_LOG_LEVEL:debug}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
