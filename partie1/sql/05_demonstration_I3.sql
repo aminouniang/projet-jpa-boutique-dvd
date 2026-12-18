@@ -1,5 +1,5 @@
 -- =====================================================================
--- 05_demonstration_I3.sql  —  Question I-3 : preuves de l'explication
+-- 05_demonstration_I3.sql  :  Question I-3 : preuves de l'explication
 -- =====================================================================
 
 -- 1) film_list n'est PAS une table : c'est une VUE (requête stockée, aucune donnée propre)

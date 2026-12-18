@@ -1,5 +1,5 @@
 -- =====================================================================
--- 04_insertion_film.sql  —  Question I-2
+-- 04_insertion_film.sql  :  Question I-2
 -- Insertion d'un nouveau film dans stock.film, avec ses relations
 -- (catégorie, acteurs, exemplaires) pour qu'il soit exploitable
 -- par la boutique. Le tout dans UNE transaction : tout ou rien.

@@ -1,6 +1,6 @@
-# Projet JEE / JPA — Boutique de DVD
+# Projet JEE / JPA - Boutique de DVD
 
-**DIC2 GIT — École Polytechnique de Thiès — 2026/2027**
+**DIC2 GIT : École Polytechnique de Thiès : 2026/2027**
 Mohamed Aminou Niang
 
 Après un crash, une boutique de location de DVD doit restaurer sa base MySQL (schémas `client`, `boutique`, `stock`),
@@ -24,7 +24,7 @@ partie2/
 └── diagramme/                        # schéma exporté (PNG + PDF) + DDL réellement généré par Hibernate
 ```
 
-## Partie I — Restauration et JPA
+## Partie I : Restauration et JPA
 
 ```bash
 mysql -u root -p < partie1/sql/01_schema.sql
@@ -55,7 +55,7 @@ cd partie1/TestJpa
 DB_USER=root DB_PASSWORD=motdepasse mvn -q compile exec:java
 ```
 
-## Partie II — Modèle multi-boutiques
+## Partie II : Modèle multi-boutiques
 
 ```bash
 cd partie2/gestion-boutiques

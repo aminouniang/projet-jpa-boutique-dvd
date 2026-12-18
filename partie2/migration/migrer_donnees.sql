@@ -1,5 +1,5 @@
 -- =====================================================================================
--- migrer_donnees.sql  —  Reprise des données de l'ancienne base vers le nouveau modèle
+-- migrer_donnees.sql  :  Reprise des données de l'ancienne base vers le nouveau modèle
 --
 -- Pré-requis : 1) base restaurée (schémas client, boutique, stock) ;
 --              2) application Spring Boot démarrée une fois (tables geo/catalog/crm/retail

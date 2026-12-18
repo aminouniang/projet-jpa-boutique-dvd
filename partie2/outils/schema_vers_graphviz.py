@@ -13,10 +13,10 @@ import html
 import subprocess
 
 SCHEMAS = {  # schéma : (titre, couleur de fond du cadre, couleur des en-têtes)
-    "geo": ("geo — adresses", "#E3F4E6", "#5B9E6B"),
-    "catalog": ("catalog — catalogue commun", "#E6E3F7", "#6C5FB3"),
-    "crm": ("crm — clients", "#E1EEF8", "#3D7DB3"),
-    "retail": ("retail — boutiques, stock, ventes", "#F7E4E1", "#B3574A"),
+    "geo": ("geo : adresses", "#E3F4E6", "#5B9E6B"),
+    "catalog": ("catalog : catalogue commun", "#E6E3F7", "#6C5FB3"),
+    "crm": ("crm : clients", "#E1EEF8", "#3D7DB3"),
+    "retail": ("retail : boutiques, stock, ventes", "#F7E4E1", "#B3574A"),
 }
 
 
@@ -61,7 +61,7 @@ def main():
     audit = {"version", "created_at", "updated_at"}
     lines = ['digraph schema {',
              '  graph [rankdir=LR, splines=true, overlap=false, nodesep=0.5, ranksep=1.4, newrank=true, fontname="Helvetica", '
-             'labelloc=t, fontsize=22, label="Nouveau modèle multi-boutiques — schéma généré par Hibernate\\n'
+             'labelloc=t, fontsize=22, label="Nouveau modèle multi-boutiques : schéma généré par Hibernate\\n'
              '(colonnes version / created_at / updated_at présentes dans chaque table, masquées pour la lisibilité)\\n\\n"];',
              '  node [shape=plain, fontname="Helvetica", fontsize=10];',
              '  edge [color="#55555599", arrowhead=crow, arrowtail=teetee, dir=both, penwidth=1.2];']
@@ -90,7 +90,7 @@ def main():
         lines.append(f'  "{s}.{t}" -> "{rs}.{rt}" [arrowhead=teetee, arrowtail=crow, tooltip="{t}.{c} -> {rt}.id"];')
     lines.append('  legend [label=<<table border="0" cellborder="0" cellspacing="2"><tr><td align="left">'
                  '🔑 clé primaire   🔗 clé étrangère   * NOT NULL   (U) contrainte d\'unicité   '
-                 '—&lt; plusieurs   ⊣ un</td></tr></table>>];')
+                 '-&lt; plusieurs   ⊣ un</td></tr></table>>];')
     lines.append('}')
 
     dot_file = args.output + ".dot"
