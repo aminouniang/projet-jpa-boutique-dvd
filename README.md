@@ -1,6 +1,6 @@
 # Projet JEE / JPA - Boutique de DVD
 
-**DIC2 GIT : École Polytechnique de Thiès : 2026/2027**
+**DIC2 GIT, École Polytechnique de Thiès, 2026-2027**
 Mohamed Aminou Niang
 
 Après un crash, une boutique de location de DVD doit restaurer sa base MySQL (schémas `client`, `boutique`, `stock`),
